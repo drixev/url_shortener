@@ -10,7 +10,7 @@
     "test": "jest --runInBand",
     "test:watch": "jest --watch",
     "prisma:generate": "prisma generate",
-    "prisma:migrate": "prisma migrate dev",
+    "prisma:migrate": "prisma migrate devY",
     "prisma:studio": "prisma studio"
   },
   "keywords": [],

@@ -1,5 +1,6 @@
 import express from "express";
 import { errorHandler } from "./middlewares/errorHandler.middleware";
+import urlRouter from "./routes/url.routes";
 
 export function createApp() {
   const app = express();
@@ -12,6 +13,9 @@ export function createApp() {
       timestamp: new Date().toISOString(),
     });
   });
+
+  app.use('/urls', urlRouter);
+  app.use('/', urlRouter)
 
   app.use(errorHandler);
 
