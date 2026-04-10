@@ -4,10 +4,11 @@ import {
   redirectHandler,
 } from "../controllers/url.controller";
 import { authenticate } from "../middlewares/auth.middleware";
+import { createUrlLimiter } from "../middlewares/rate-limiter.middleware";
 
 const router = Router();
 
-router.post("/", authenticate, createUrlHandler);
+router.post("/", createUrlLimiter, authenticate, createUrlHandler);
 router.get("/:code", redirectHandler);
 
 export default router;

@@ -1,7 +1,8 @@
 import express from "express";
-import { errorHandler } from "./middlewares/errorHandler.middleware";
+import { errorHandler } from "./middlewares/error-handler.middleware";
 import urlRouter from "./routes/url.routes";
 import authRouter from './routes/auth.routes';
+import analyticsRouter from './routes/analytics.routes';
 
 export function createApp() {
   const app = express();
@@ -18,6 +19,7 @@ export function createApp() {
   app.use('/urls', urlRouter);
   app.use('/', urlRouter)
   app.use('/auth', authRouter);
+  app.use('/analytics', analyticsRouter)
 
   app.use(errorHandler);
 
