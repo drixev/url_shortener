@@ -2,10 +2,12 @@ import { createApp } from "./app";
 import { logger } from "./lib/logger";
 import { prisma } from "./lib/prisma";
 import { closeRedis } from "./lib/redis";
+import { startClickWorker } from "./workers/click.worker";
 
 const PORT = parseInt(process.env.PORT ?? "3000", 10);
 
 const app = createApp();
+startClickWorker();
 
 const server = app.listen(PORT, () => {
   logger.info(`Server listenning on http://localhost:${PORT}`);

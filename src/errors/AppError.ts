@@ -25,7 +25,7 @@ export class ValidationError extends AppError {
 }
 
 export class UnauthorizedError extends AppError {
-  constructor(message: "Not authorized") {
+  constructor(message: string = "Not authorized") {
     super(message, 401);
   }
 }
